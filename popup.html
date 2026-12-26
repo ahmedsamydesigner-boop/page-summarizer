@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ملخص الصفحة</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">≡</span>
+        <div>
+          <h1 id="appTitle">ملخص الصفحة</h1>
+          <p class="sub" id="appSub">٥ سطور + بيانات التواصل</p>
+        </div>
+      </div>
+      <div class="headActions">
+        <button id="settingsBtn" class="ghost pill" type="button" title="Settings">⚙</button>
+        <button id="langBtn" class="ghost pill" type="button">EN</button>
+      </div>
+    </header>
+
+    <section id="settings" class="settings" hidden>
+      <label class="lbl" for="apiKey" id="lblKey">مفتاح Gemini</label>
+      <input id="apiKey" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="AIza…">
+      <div class="row">
+        <div class="grow">
+          <label class="lbl" for="model" id="lblModel">الموديل</label>
+          <select id="model"></select>
+        </div>
+        <div class="grow">
+          <label class="lbl" for="lang" id="lblLang">لغة الملخص</label>
+          <select id="lang">
+            <option value="auto" data-i18n="langAuto">نفس لغة الصفحة</option>
+            <option value="ar" data-i18n="langAr">عربي</option>
+            <option value="en" data-i18n="langEn">إنجليزي</option>
+          </select>
+        </div>
+      </div>
+      <div class="row end">
+        <button id="saveSettings" class="primary small" type="button" data-i18n="save">حفظ</button>
+        <span id="saveNote" class="note"></span>
+      </div>
+      <p class="hint"><span id="keyHint">مفتاح مجاني من</span> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+    </section>
+
+    <button id="go" class="primary wide" type="button" data-i18n="summarize">لخّص الصفحة</button>
+    <p id="status" class="status"></p>
+    <p id="error" class="error" hidden></p>
+
+    <section id="page" class="page" hidden>
+      <p class="pageTitle" id="pageTitle"></p>
+      <p class="pageUrl" id="pageUrl" dir="ltr"></p>
+    </section>
+
+    <section id="summaryBox" class="block" hidden>
+      <div class="blockHead">
+        <span class="lbl" id="lblSummary">الملخص</span>
+        <button id="copySummary" class="ghost small" type="button" data-i18n="copy">نسخ</button>
+      </div>
+      <ol id="summary" class="summary"></ol>
+    </section>
+
+    <section id="contactsBox" class="block" hidden>
+      <div class="blockHead">
+        <span class="lbl" id="lblContacts">بيانات التواصل</span>
+        <button id="copyContacts" class="ghost small" type="button" data-i18n="copyAll">نسخ الكل</button>
+      </div>
+      <div id="contacts" class="contacts"></div>
+      <p id="noContacts" class="empty" hidden data-i18n="noContacts">مفيش بيانات تواصل ظاهرة على الصفحة.</p>
+    </section>
+
+    <footer class="foot" id="foot">بيانات التواصل تُستخرج من الصفحة نفسها بدون إنترنت. الملخص فقط هو اللي بيروح لـ Gemini.</footer>
+  </div>
+  <script src="demo-shim.js"></script>
+  <script src="gemini.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
